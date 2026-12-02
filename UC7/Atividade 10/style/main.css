@@ -173,3 +173,62 @@ td button {
 textarea {
     resize: vertical;
 }
+/* Estilo dos botões de relatório */
+.acoesLista{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Cabeçalho oculta na tela */
+#cabecalhoRelatorio {
+    display: none;
+}
+
+/* Configura a página de impressão */
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+/* Formatação exclusiva de relatório */
+
+@media print{
+    body{
+        background: #fff;
+        color: #000;
+    }
+    main{
+        max-width: none;
+        padding: 0;
+    }
+    /* Oculta elementos desnecessários */
+    header, #formulario, #mensagem, .cabecalhoLista {
+        display: none !important;
+    }
+
+    /* Exibe título e data do relatório */
+    #cabecalhoRelario{
+        display: block;
+        margin-bottom: 14px;
+    }
+
+    section{
+        border: 0;
+        padding: 0;
+    }
+
+    /* Oculta coluna Editar/Excluir */
+    th:last-child, td:last-child {
+        display: none;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    /* Evita dividir uma linha entre páginas */
+    tr {
+        break-inside: avoid;
+    }
+}
