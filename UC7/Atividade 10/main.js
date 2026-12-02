@@ -100,7 +100,7 @@ function registrarCadastro(pagina, nome, cadastro) {
             defaultId: 0,
             cancelId: 0,
         });
-        if (escolha.response !== 1 && sessao !== sessaoAtual || !origemValida(evento, pagina)) {
+        if (escolha.response !== 1 || sessao !== sessaoAtual || !origemValida(evento, pagina)) {
             return { cancelado: true };
         }
         return cadastro.excluir(id);
