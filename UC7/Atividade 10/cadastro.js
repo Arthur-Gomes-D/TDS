@@ -154,7 +154,18 @@ function iniciarCadastro({ api, tituloNovo, nomeRegistro, camposTabela, carregar
             avisar('Lista atualizada.')
         })
     })
-    document.getElementById('voltarMenu').addEventListener('click', () => window.menubar.inicio());
+    const imprimirRelatorio = document.getElementById('imprimirRelatorio');
+    if (imprimirRelatorio) {
+        imprimirRelatorio.addEventListener('click', () => {
+            executar( async () => {
+                await carregarLista();
+                document.getElementById('dataRelatorio').textContent = 
+                    `Emitido em ${new Date().toLocaleString('pt-BR')}`;
+                window.print()
+            })
+        })
+    }
+    document.getElementById('voltarMenu').addEventListener('click', () => window.menu.inicio());
     document.getElementById('sair').addEventListener('click', () => window.auth.sair())
     executar(async () => {
         try {
