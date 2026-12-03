@@ -225,10 +225,37 @@ const matriculas = {
     }
 };
 
+async function pesquisar(pesquisa) {
+    const [resultado] = await pool.execute(`
+        WITH todas_relacoes AS (
+    SELECT id AS matricula_id, aluno_id, curso_id FROM matriculas
+    UNION
+    SELECT NULL, id, NULL FROM alunos
+    UNION
+    SELECT NULL, NULL, id FROM cursos
+)
+SELECT
+    t1.nome AS aluno,
+    t2.nome AS curso,
+    t3.data_matricula
+FROM todas_relacoes tr
+LEFT JOIN alunos t1 ON tr.aluno_id = t1.id
+LEFT JOIN cursos t2 ON tr.curso_id = t2.id
+LEFT JOIN matriculas t3 ON tr.matricula_id = t3.id
+WHERE (
+    t3.id IS NOT NULL 
+    OR (tr.aluno_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM matriculas m WHERE m.aluno_id = tr.aluno_id))
+    OR (tr.curso_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM matriculas m WHERE m.curso_id = tr.curso_id))
+)
+AND t1.nome LIKE ?;`, [`%${pesquisa}%`])
+    return [resultado]
+}
+
 module.exports = {
     autenticar,
     alunos,
     cursos,
     matriculas,
+    pesquisar,
     fechar: () => pool.end()
 };
