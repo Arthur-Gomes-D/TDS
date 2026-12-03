@@ -52,3 +52,23 @@ USE escola_electron_simples;
 SHOW TABLES;
 SHOW CREATE TABLE matriculas;
 SELECT usuario, CHAR_LENGTH(senha) AS tamanho_hase FROM usuarios;
+
+-- pesquisa por nome de aluno:
+SELECT id FROM alunos WHERE nome LIKE '%%'
+
+SELECT alunos.nome,
+       cursos.nome,
+       matriculas.data_matricula
+  FROM matriculas 
+INNER JOIN alunos ON alunos.id = matriculas.aluno_id
+INNER JOIN cursos ON cursos.id = matriculas.curso_id
+ORDER BY matriculas.data_matricula;
+
+SELECT alunos.nome,
+       cursos.nome,
+       matriculas.data_matricula
+  FROM matriculas 
+INNER JOIN alunos ON alunos.id = matriculas.aluno_id
+INNER JOIN cursos ON cursos.id = matriculas.curso_id
+WHERE alunos.nome LIKE '%Gabriel%'
+ORDER BY matriculas.data_matricula;
