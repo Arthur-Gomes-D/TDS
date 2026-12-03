@@ -38,22 +38,3 @@ SELECT nome, idade FROM pets WHERE idade > 2 ORDER BY nome DESC LIMIT 1;
 SELECT * FROM pets WHERE especie = gato
 
 SELECT clientes.nome, pets.nome FROM clientes INNER JOIN pets ON pets.cliente_id = clientes.id;
-
-SELECT id FROM alunos WHERE nome LIKE '%%'
-
-SELECT alunos.nome,
-       cursos.nome,
-       matriculas.data_matricula
-  FROM matriculas 
-INNER JOIN alunos ON alunos.id = matriculas.aluno_id
-INNER JOIN cursos ON cursos.id = matriculas.curso_id
-ORDER BY matriculas.data_matricula;
-
-SELECT alunos.nome,
-       cursos.nome,
-       matriculas.data_matricula
-  FROM matriculas 
-INNER JOIN alunos ON alunos.id = matriculas.aluno_id
-INNER JOIN cursos ON cursos.id = matriculas.curso_id
-WHERE alunos.nome LIKE '%Gabriel%'
-ORDER BY matriculas.data_matricula;
