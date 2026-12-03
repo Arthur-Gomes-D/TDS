@@ -28,3 +28,7 @@ contextBridge.exposeInMainWorld('matriculas', {
     opcoes: () => ipcRenderer.invoke('matriculas:opcoes')
 
 })
+
+contextBridge.exposeInMainWorld('buscaApi', {
+    pesquisa: search => ipcRenderer.invoke('pesquisaMatricula', search)
+})
