@@ -58,6 +58,7 @@ button {
     color: white;
     font: inherit;
     cursor: pointer;
+    border-style: none;
 }
 
 button:hover{
@@ -231,4 +232,8 @@ textarea {
     tr {
         break-inside: avoid;
     }
+}
+#busca{
+    display: flex;
+    gap: 10px;
 }
