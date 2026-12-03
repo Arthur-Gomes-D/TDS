@@ -135,7 +135,7 @@ function criarJanela() {
 }
 
 app.whenReady().then(() => {
-    Menu.setApplicationMenu(null)
+    // Menu.setApplicationMenu(null)
     criarJanela();
     app.on('activate', () => {
         if (!janela) {
@@ -149,6 +149,15 @@ app.on('window-all-closed', () => {
         app.quit();
     }
 });
+
+ipcMain.handle('pesquisaMatricula', async (event, pesquisa) => {
+    try {
+        const [resultado] = await db.pesquisar(pesquisa)
+        return resultado
+    } catch (error) {
+        console.log(error);
+    }
+})
 
 ipcMain.handle('auth:login', async (evento, dados) => {
     if (!origemValida(evento, 'login')) {
