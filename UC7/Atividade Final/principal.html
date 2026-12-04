@@ -27,14 +27,27 @@
 
         <button type="button" id="sair" class="secundario">sair</button>
         <form id="busca">
-            <input id="inputBuscar" type="text" type="submit">
-            <button id="btnBuscar">Pesquisar</button><br>
+            <div class="barraDePesquisaDiv">
+                <input id="inputBuscar" type="search" type="submit">
+                <button id="btnBuscar" type="submit">Pesquisar</button>
+            </div>
+            <div class="radioOp">
+                <div class="opcao">
+                    <input type="radio" name="alunoOuCurso" id="alunoRadio" value="1" checked>
+                    <label for="alunoRadio">Alunos</label>
+                </div>
+                <div class="opcao">
+                    <input type="radio" name="alunoOuCurso" id="cursoRadio" value="">
+                    <label for="cursoRadio">Cursos</label>
+                </div>
+            </div>
         </form>
         <table>
             <thead>
                 <tr>
-                    <th scope="col">Nome aluno</th>
-                    <th scope="col">Nome curso</th>
+                    <th scope="col" id="colunaUm">Nome aluno</th>
+                    <th scope="col" id="colunaDois">Nome curso</th>
+                    <th scope="col" id="colunaTres">Data de matricula</th>
                 </tr>
             </thead>
             <tbody id="lista"></tbody>

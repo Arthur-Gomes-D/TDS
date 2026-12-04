@@ -233,7 +233,16 @@ textarea {
         break-inside: avoid;
     }
 }
-#busca{
+.barraDePesquisaDiv{
     display: flex;
     gap: 10px;
+}
+.radioOp {
+    display: flex;
+    align-items: center;
+}
+.opcao{
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
 }

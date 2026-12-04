@@ -94,3 +94,32 @@ WHERE (
     OR (tr.curso_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM matriculas m WHERE m.curso_id = tr.curso_id))
 )
 AND t1.nome LIKE '%a%';
+
+-- pesquisa por nome de curso
+SELECT nome, descricao FROM cursos WHERE nome LIKE '%z%';
+
+-- Pesquisa por aluno menor
+SELECT
+alunos.nome AS aluno,
+cursos.nome AS curso,
+matriculas.data_matricula
+FROM matriculas
+RIGHT JOIN alunos ON matriculas.aluno_id = alunos.id
+LEFT JOIN cursos ON matriculas.curso_id = cursos.id
+WHERE alunos.nome LIKE '%g%' ORDER BY matriculas.data_matricula
+
+-- Quantidade de alunos por curso
+SELECT
+COALESCE(cursos.nome, 'SEM CURSO'), cursos.descricao, COUNT(*) AS total_alunos
+FROM matriculas
+LEFT JOIN alunos ON matriculas.aluno_id = alunos.id
+RIGHT JOIN cursos ON matriculas.curso_id = cursos.id
+GROUP BY cursos.nome;
+
+-- pesquisa de cursos mesmo sem alunos
+SELECT
+COALESCE(cursos.nome, 'SEM CURSO'), cursos.descricao, COUNT(matriculas.aluno_id) AS total_alunos
+FROM matriculas
+RIGHT JOIN cursos ON matriculas.curso_id = cursos.id
+LEFT JOIN alunos ON matriculas.aluno_id = alunos.id
+GROUP BY cursos.nome;

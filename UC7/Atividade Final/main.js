@@ -150,10 +150,15 @@ app.on('window-all-closed', () => {
     }
 });
 
-ipcMain.handle('pesquisaMatricula', async (event, pesquisa) => {
+ipcMain.handle('pesquisaMatricula', async (event, pesquisa, cursoOuAluno) => {
     try {
-        const [resultado] = await db.pesquisar(pesquisa)
-        return resultado
+        if (cursoOuAluno) {
+            const [resultado] = await db.pesquisar(pesquisa)
+            return resultado
+        }else {
+            const [resultado] = await db.pesquisarCurso(pesquisa)
+            return resultado
+        }
     } catch (error) {
         console.log(error);
     }

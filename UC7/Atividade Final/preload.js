@@ -30,5 +30,5 @@ contextBridge.exposeInMainWorld('matriculas', {
 })
 
 contextBridge.exposeInMainWorld('buscaApi', {
-    pesquisa: search => ipcRenderer.invoke('pesquisaMatricula', search)
+    pesquisa: (search, cursoOuAluno) => ipcRenderer.invoke('pesquisaMatricula', search, cursoOuAluno)
 })
